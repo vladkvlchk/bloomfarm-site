@@ -102,6 +102,38 @@
   margin-top: 28px;
 }
 
+/* The price goes along the hill in one stroke. `--price` is its place, counted in cards (src/motion). The ridge begins
+   50 before the first card. */
+.markets [data-running] .line {
+  clip-path: inset(-9px calc(1051px - var(--price) * 250px) -9px 0);
+}
+
+.open,
+.flower {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 0.15s var(--ease),
+    scale 0.55s var(--ease-bloom),
+    rotate 0.55s var(--ease-bloom);
+}
+
+.land text {
+  transition: opacity 0.25s var(--ease);
+}
+
+.markets [data-running] [data-at]:not([data-on]) {
+  opacity: 0;
+}
+
+.markets [data-running] :is(.open, .flower):not([data-on]) {
+  scale: 0.2;
+}
+
+.markets [data-running] .flower:not([data-on]) {
+  rotate: -140deg;
+}
+
 @media (max-width: 1160px) {
   .markets li {
     aspect-ratio: auto;

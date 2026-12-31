@@ -94,7 +94,7 @@ export function Questions() {
       <h2>Good questions to ask first</h2>
       <div className={s.list}>
         {QUESTIONS.map(({ asks, answer }) => (
-          <details key={asks}>
+          <details key={asks} data-rise="0">
             <summary>
               {asks}
               <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">

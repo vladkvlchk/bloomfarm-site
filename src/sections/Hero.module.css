@@ -30,8 +30,23 @@
 }
 
 .pitch h1 {
-  max-width: 14em;
   color: #fff;
+}
+
+.line {
+  display: block;
+}
+
+/* a word comes up from under an edge; the room below it is for letters like "p" and "g" */
+.word {
+  display: inline-block;
+  overflow-y: clip;
+  margin-bottom: -0.16em;
+  padding-bottom: 0.16em;
+}
+
+.word > span {
+  display: inline-block;
 }
 
 .pitch p {
@@ -74,6 +89,45 @@
 .window {
   width: min(76vw, 1360px);
   margin: 0 auto;
+}
+
+/* the first screen: the headline, then what to do with it, and the window stands up out of the field */
+@media (prefers-reduced-motion: no-preference) {
+  .word > span {
+    animation: up 0.8s var(--ease-out) calc(var(--place) * 45ms) backwards;
+  }
+
+  .pitch > p {
+    animation: come 0.6s var(--ease-out) 0.3s backwards;
+  }
+
+  .actions {
+    animation: come 0.6s var(--ease-out) 0.38s backwards;
+  }
+
+  .window {
+    transform-origin: 50% 100%;
+    animation: stand 1.2s var(--ease-out) 0.2s backwards;
+  }
+}
+
+@keyframes up {
+  from {
+    translate: 0 118%;
+  }
+}
+
+@keyframes come {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
+@keyframes stand {
+  from {
+    transform: perspective(1600px) translateY(24%) rotateX(40deg) scale(0.9);
+  }
 }
 
 @media (max-width: 1000px) {

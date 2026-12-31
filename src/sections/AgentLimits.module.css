@@ -62,6 +62,35 @@
   font-size: 15px;
 }
 
+/* the switch changes some of the answers: they come in again, from the top row to the bottom one */
+.answer {
+  animation: answer 0.28s var(--ease-out) calc(var(--row) * 45ms) backwards;
+}
+
+.panel[data-draw="wait"] .answer {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes answer {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .answer {
+    animation-name: fade;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
 .note {
   margin-top: 20px;
   font-size: 15px;

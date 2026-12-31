@@ -91,6 +91,105 @@
   fill: #fff;
 }
 
+/* The three plates are drawn at the same time. Everything in a plate keeps the time of the price: `--from` and `--to`
+   are its ticks, counted from `--start`. */
+.plate {
+  --tick: 6.5ms;
+}
+
+.steps li:last-child .plate {
+  --tick: 8ms;
+}
+
+.pops,
+.blooms {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* the dots of a level that is filled now: only the motion shows them */
+.goes {
+  opacity: 0;
+}
+
+.plate :is(.drawn, .comes, .goes, .pops, .blooms) {
+  --delay: calc(0.2s + (var(--from) - var(--start)) * var(--tick));
+}
+
+.plate[data-draw="wait"] .drawn {
+  clip-path: inset(-9px 100% -9px -9px);
+}
+
+.plate[data-draw="wait"] :is(.comes, .pops, .blooms) {
+  opacity: 0;
+}
+
+.plate[data-draw="wait"] .goes {
+  opacity: 1;
+}
+
+.plate[data-draw="run"] .drawn {
+  animation: draw calc((var(--to) - var(--from)) * var(--tick)) linear var(--delay) backwards;
+}
+
+.plate[data-draw="run"] .comes {
+  animation: comes 0.25s var(--ease-out) var(--delay) backwards;
+}
+
+.plate[data-draw="run"] .goes {
+  animation: goes 0.2s var(--ease-out) var(--delay) backwards;
+}
+
+.plate[data-draw="run"] .pops {
+  animation: pops 0.4s var(--ease-bloom) var(--delay) backwards;
+}
+
+.plate[data-draw="run"] .blooms {
+  animation: blooms 0.6s var(--ease-bloom) var(--delay) backwards;
+}
+
+@keyframes draw {
+  from {
+    clip-path: inset(-9px 100% -9px -9px);
+  }
+
+  to {
+    clip-path: inset(-9px);
+  }
+}
+
+@keyframes comes {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes goes {
+  from {
+    opacity: 1;
+  }
+}
+
+@keyframes pops {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+
+@keyframes blooms {
+  from {
+    opacity: 0;
+    scale: 0.2;
+    rotate: -140deg;
+  }
+}
+
+/* the middle plate lies on top of the pile */
+.steps li:nth-child(2) {
+  z-index: 1;
+}
+
 @media (max-width: 900px) {
   .steps {
     grid-template-columns: 1fr;

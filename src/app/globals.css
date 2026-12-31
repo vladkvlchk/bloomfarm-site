@@ -12,6 +12,7 @@
   --ink: #0b0b0c;
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bloom: cubic-bezier(0.34, 1.4, 0.64, 1);
 
   /* the page around it: the same blue, by day */
   --paper: #ffffff;
@@ -26,7 +27,6 @@
   --between: clamp(96px, 11vw, 168px);
 
   color-scheme: light;
-  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -115,6 +115,11 @@ button {
   color: #fff;
 }
 
+/* a card that turns can come out of the page's side for a moment */
+main {
+  overflow-x: clip;
+}
+
 /* the page's frame: one content width, one distance between sections, and a head with its text on the right */
 .wrap {
   width: min(100% - 2 * var(--side), var(--page));
@@ -138,6 +143,12 @@ button {
   text-wrap: balance;
   font-size: 20px;
   line-height: 1.45;
+}
+
+/* a headline comes up from under an edge (src/motion); the room below its lines is for letters like "g" */
+.line-mask {
+  margin-bottom: -0.16em;
+  padding-bottom: 0.16em;
 }
 
 .sr-only {
@@ -186,6 +197,11 @@ button {
   scale: 0.97;
 }
 
+/* the arrow of "Download" goes down into its tray */
+.button .arrow {
+  transition: translate 0.3s var(--ease-bloom);
+}
+
 @media (hover: hover) {
   .button:hover {
     background: #2a2a2f;
@@ -194,15 +210,19 @@ button {
   .button.light:hover {
     background: var(--tint);
   }
+
+  .button:hover .arrow {
+    translate: 0 2.5px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root {
-    scroll-behavior: auto;
-  }
-
   .button:active {
     scale: 1;
+  }
+
+  .button:hover .arrow {
+    translate: none;
   }
 }
 
@@ -215,6 +235,16 @@ button {
 @media (max-width: 700px) {
   :root {
     --header: 72px;
+  }
+}
+
+/* paper gets the last frame of everything */
+@media print {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
 

@@ -21,7 +21,8 @@ function Icon({ children }: { children: ReactNode }) {
 
 export const DownloadIcon = () => (
   <Icon>
-    <path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5" />
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+    <path className="arrow" d="M12 15V3M7 10l5 5 5-5" />
   </Icon>
 );
 

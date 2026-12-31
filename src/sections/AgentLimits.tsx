@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 import { Segmented } from "../ui/Segmented";
 import { judge, LIMITS, REQUESTS } from "./policy";
 import s from "./AgentLimits.module.css";
@@ -9,7 +9,7 @@ import s from "./AgentLimits.module.css";
 export function AgentLimits() {
   const [realFunds, setRealFunds] = useState(false);
   return (
-    <div className={s.panel}>
+    <div className={s.panel} data-stand="" data-draw="">
       <div className={s.head}>
         <h3>What your AI agent may do</h3>
         <div className={s.switch}>
@@ -34,14 +34,16 @@ export function AgentLimits() {
           </tr>
         </thead>
         <tbody>
-          {REQUESTS.map(({ asks, request }) => {
+          {REQUESTS.map(({ asks, request }, row) => {
             const { runs, why } = judge(request, { realFunds });
             return (
               <tr key={asks}>
                 <th scope="row">{asks}</th>
                 <td data-runs={runs}>
-                  <b>{runs ? "Runs" : "Refused"}</b>
-                  <span>{why}</span>
+                  <div key={why} className={s.answer} style={{ "--row": row } as CSSProperties}>
+                    <b>{runs ? "Runs" : "Refused"}</b>
+                    <span>{why}</span>
+                  </div>
                 </td>
               </tr>
             );

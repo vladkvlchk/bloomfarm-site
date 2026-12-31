@@ -110,8 +110,7 @@
   height: 330px;
   margin: 0;
   padding: 26px 28px 130px;
-  overflow: auto;
-  overscroll-behavior: contain;
+  overflow: hidden;
   border-radius: 18px;
   background: var(--panel);
   color: #d5d8e0;
@@ -121,6 +120,34 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   scrollbar-color: #3a3a40 transparent;
+}
+
+/* it scrolls after a click, a tap or the Tab key: before that, the wheel over it still belongs to the page */
+.prompt:focus {
+  overflow: auto;
+}
+
+/* the prompt is printed line by line, as in a terminal */
+.prompt span {
+  display: block;
+}
+
+.prompt [data-draw="wait"] {
+  clip-path: inset(0 0 100%);
+}
+
+.prompt [data-draw="run"] {
+  animation: print 0.9s steps(16) backwards;
+}
+
+@keyframes print {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+
+  to {
+    clip-path: inset(0 0 calc(100% - 16lh));
+  }
 }
 
 .copy {

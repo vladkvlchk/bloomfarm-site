@@ -1,0 +1,91 @@
+/* where a wheel stands: 12.5 is on its second turn, between 2 and 3 */
+@property --wheel {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.counter {
+  display: inline-flex;
+  height: 1lh;
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+}
+
+/* every wheel is a small window, soft at its top and its bottom, with a strip of digits behind it */
+.wheel,
+.plus,
+.still {
+  max-width: 1em;
+  overflow: clip;
+  font-style: normal;
+}
+
+.wheel,
+.plus {
+  mask-image: linear-gradient(transparent, #000 17%, #000 83%, transparent);
+}
+
+.wheel {
+  transition:
+    --wheel 0.45s var(--ease-out),
+    max-width 0.25s var(--ease-out),
+    opacity 0.25s var(--ease-out);
+}
+
+.still {
+  transition:
+    max-width 0.25s var(--ease-out),
+    opacity 0.25s var(--ease-out);
+}
+
+.wheel::before,
+.plus::before {
+  display: block;
+  white-space: pre;
+  translate: 0 calc(var(--digit) * -1lh);
+}
+
+.wheel::before {
+  content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0";
+}
+
+@supports (translate: 0 calc(mod(12, 10) * 1px)) {
+  .wheel::before {
+    translate: 0 calc(mod(var(--wheel), 10) * -1lh);
+  }
+}
+
+.plus::before {
+  content: "+\A \2212";
+  transition: translate 0.3s var(--ease-out);
+}
+
+.still::before {
+  content: attr(data-sign);
+}
+
+.counter [data-off] {
+  max-width: 0;
+  opacity: 0;
+}
+
+[data-draw="wait"] .wheel {
+  --wheel: calc(min(var(--place), 1) * -10) !important;
+
+  transition: none;
+}
+
+/* an even start and a soft stop. The first wheel makes less than one turn, the others make one more, and they stop one
+   after another, from the left. */
+[data-draw="run"] .wheel {
+  transition: --wheel calc(0.8s + var(--place) * 0.12s) cubic-bezier(0.3, 0.6, 0.2, 1) var(--late, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel,
+  .plus::before,
+  .still {
+    transition: none;
+  }
+}

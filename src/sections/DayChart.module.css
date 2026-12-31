@@ -79,6 +79,47 @@
   vector-effect: non-scaling-stroke;
 }
 
+/* both lines go through the day together, and each one ends in its dot; the numbers roll with them */
+.chart[data-draw="wait"] :is(.line, .area) {
+  clip-path: inset(-9px 100% -9px -9px);
+}
+
+.chart[data-draw="wait"] .plot i {
+  scale: 0;
+}
+
+.chart[data-draw="run"] :is(.line, .area) {
+  animation: day 1.2s cubic-bezier(0.5, 0, 0.2, 1) backwards;
+}
+
+.chart[data-draw="run"] .plot i {
+  animation: dot 0.4s var(--ease-bloom) 0.95s backwards;
+}
+
+.now div:nth-child(2) {
+  --late: 0.1s;
+}
+
+.now div:nth-child(3) {
+  --late: 0.2s;
+}
+
+@keyframes day {
+  from {
+    clip-path: inset(-9px 100% -9px -9px);
+  }
+
+  to {
+    clip-path: inset(-9px);
+  }
+}
+
+@keyframes dot {
+  from {
+    scale: 0;
+  }
+}
+
 /* the moment under the pointer: one line through both plots, and a dot on each */
 .plots::after {
   content: "";
@@ -87,6 +128,7 @@
   width: 1px;
   background: rgba(11, 11, 12, 0.35);
   opacity: 0;
+  transition: opacity 0.2s var(--ease);
 }
 
 .chart[data-moving] .plots::after {
@@ -131,19 +173,22 @@
   font-variant-numeric: tabular-nums;
 }
 
+.time span {
+  transition: opacity 0.2s var(--ease);
+}
+
 .clock {
   position: absolute;
   left: clamp(20px, var(--at), 100% - 20px);
   translate: -50% 0;
-  padding: 0 8px;
-  background: var(--tint);
   color: var(--ink);
   font-weight: 600;
-  opacity: 0;
 }
 
-.chart[data-moving] .clock {
-  opacity: 1;
+/* one time at once: the clock while the day moves, and the two ends of the day when it rests */
+.chart:not([data-moving]) .clock,
+.chart[data-moving] .time span:not(.clock) {
+  opacity: 0;
 }
 
 @media (max-width: 700px) {

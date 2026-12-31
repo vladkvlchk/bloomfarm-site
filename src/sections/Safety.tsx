@@ -22,13 +22,13 @@ const FACTS = [
 
 export function Safety() {
   return (
-    <section className={s.block} id="safety">
+    <section className={s.block} id="safety" data-open>
       <div className={`wrap ${s.inside}`}>
         <div>
           <h2>You keep the keys and set the limits</h2>
           <dl className={s.facts}>
-            {FACTS.map(({ name, text }) => (
-              <div key={name}>
+            {FACTS.map(({ name, text }, i) => (
+              <div key={name} data-rise={i}>
                 <dt>{name}</dt>
                 <dd>{text}</dd>
               </div>

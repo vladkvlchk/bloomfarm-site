@@ -19,6 +19,9 @@ const line = RIDGE.map(([at, price], i) => `${i === 0 ? "M" : "L"}${x(at)} ${y(p
 
 const FLOWER = 20;
 
+/** Where the price gets to a point, counted in cards: 1.5 is the middle of the second one. */
+const when = (at: number) => +(at * 4).toFixed(3);
+
 /** Where a name stands from its trade. */
 const PLACE = { above: { x: 0, y: -15 }, below: { x: 0, y: 24 }, right: { x: 11, y: -2 } };
 
@@ -27,14 +30,14 @@ export function Markets() {
     <section className="wrap section" id="when">
       <div className="head">
         <h2>What do you think the price will do?</h2>
-        <p>
+        <p data-rise="1">
           A grid earns from small moves back and forth. So first decide what you expect. Bloomfarm is the right tool for
           two of these four answers.
         </p>
       </div>
-      <ul className={s.markets}>
+      <ul className={s.markets} data-stand="wide">
         {MARKETS.map((market, i) => (
-          <li key={market.tool}>
+          <li key={market.tool} data-hill={i} data-stand="phone">
             <div className={s.text}>
               <p className={s.view}>{market.view}</p>
               <h3>{market.tool}</h3>
@@ -46,20 +49,22 @@ export function Markets() {
                 <path className={s.line} d={line} />
                 {market.trades.map(({ at, opens }) =>
                   opens ? (
-                    <circle key={at} className={s.open} cx={x(at)} cy={y(ridgeAt(at))} r="4" />
+                    <circle key={at} className={s.open} data-at={when(at)} cx={x(at)} cy={y(ridgeAt(at))} r="4" />
                   ) : (
-                    <g
-                      key={at}
-                      transform={`translate(${x(at) - FLOWER / 2} ${y(ridgeAt(at)) - FLOWER / 2}) scale(${FLOWER / SIZE})`}
-                    >
-                      <circle cx={HOLE.x} cy={HOLE.y} r={HOLE.r + 20} fill="#fff" />
-                      <path className={s.close} d={MARK} />
+                    <g key={at} className={s.flower} data-at={when(at)}>
+                      <g
+                        transform={`translate(${x(at) - FLOWER / 2} ${y(ridgeAt(at)) - FLOWER / 2}) scale(${FLOWER / SIZE})`}
+                      >
+                        <circle cx={HOLE.x} cy={HOLE.y} r={HOLE.r + 20} fill="#fff" />
+                        <path className={s.close} d={MARK} />
+                      </g>
                     </g>
                   ),
                 )}
                 {market.names.map(({ text, at, place }) => (
                   <text
                     key={text}
+                    data-at={when(at)}
                     x={x(at) + PLACE[place].x}
                     y={y(ridgeAt(at)) + PLACE[place].y}
                     textAnchor={place === "right" ? "start" : "middle"}
@@ -72,7 +77,7 @@ export function Markets() {
           </li>
         ))}
       </ul>
-      <p className={s.note}>
+      <p className={s.note} data-rise="0">
         A wrong guess costs money. Set a stop-loss before you start: it closes the grid when the price goes too far the
         other way.
       </p>

@@ -65,8 +65,18 @@
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.06em;
+  white-space: nowrap;
   translate: -51.5% 0;
   user-select: none;
+}
+
+.name span {
+  display: inline-block;
+}
+
+/* letters that stand alone lose the font's kerning: the "a" comes back under the "f" */
+.name span:nth-child(7) {
+  margin-left: -0.02em;
 }
 
 /* on a phone the field is wider than the screen, but the name fits it */

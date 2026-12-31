@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { eth, LEVERAGE, play } from "../app-window/demo";
 import { signed } from "../app-window/format";
 import s from "./FirstGrid.module.css";
@@ -12,11 +12,13 @@ const VERSIONS = [
   { name: "Short, closer stop", settings: { ...settings, side: "short" as const, stopLoss: 1 } },
 ].map((version) => ({ name: version.name, result: play({ ...eth, settings: version.settings }) }));
 
-function Modes({ on }: { on: "Backtest" | "Paper" | "Live" }) {
+const MODES = ["Backtest", "Paper", "Live"] as const;
+
+function Modes({ on }: { on: (typeof MODES)[number] }) {
   return (
-    <div className={s.seg}>
-      {["Backtest", "Paper", "Live"].map((mode) => (
-        <span key={mode} data-on={mode === on || undefined}>
+    <div className={s.seg} style={{ "--on": MODES.indexOf(on) } as CSSProperties}>
+      {MODES.map((mode, i) => (
+        <span key={mode} style={{ "--place": i } as CSSProperties}>
           {mode}
         </span>
       ))}
@@ -115,18 +117,18 @@ export function FirstGrid() {
     <section className="wrap section" id="use">
       <div className="head">
         <h2>Start on paper. Go live later.</h2>
-        <p>One set of settings goes through three modes. Only the last mode uses your money.</p>
+        <p data-rise="1">One set of settings goes through three modes. Only the last mode uses your money.</p>
       </div>
       <ol className={s.steps}>
         {STEPS.map(({ name, text, picture }, i) => (
           <li key={name}>
-            <div className={s.picture} aria-hidden="true">
+            <div className={s.picture} aria-hidden="true" data-page data-draw="">
               <div className={s.app}>{picture}</div>
             </div>
-            <h3>
+            <h3 data-rise={i}>
               {i + 1}. {name}
             </h3>
-            <p>{text}</p>
+            <p data-rise={i + 1}>{text}</p>
           </li>
         ))}
       </ol>

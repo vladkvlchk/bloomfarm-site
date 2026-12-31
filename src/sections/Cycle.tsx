@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { HOLE, MARK, SIZE } from "../brand/flower";
 import { EXAMPLE } from "../grid/grid";
 import { closed, fallen, LENGTH, levels, PLACED, prices, stopped, takeProfits } from "./cycle-plate";
@@ -27,56 +28,114 @@ const takeProfitLine = (until: number) =>
     })
     .join("");
 
-/** The three moments of one cycle, on one price: where the line has got to, and how many levels are filled by then. */
+/** The lowest point of the price: the second plate stops there. */
+const LOWEST = fallen.from;
+
+/**
+ * The three moments of one cycle, on one price. A plate starts where the one before it ended: the price goes on from
+ * `from` to `until`, and `filled` levels are filled by then.
+ */
 const STEPS = [
-  { until: PLACED, filled: 0 },
-  { until: 200, filled: fills.length },
-  { until: LENGTH, filled: fills.length },
+  { from: 0, until: PLACED, filled: 0 },
+  { from: PLACED, until: LOWEST, filled: fills.length },
+  { from: LOWEST, until: LENGTH, filled: fills.length },
 ];
 
+/** When a part of the drawing plays, in ticks of the price. */
+const at = (from: number, to = from) => ({ "--from": +from.toFixed(1), "--to": +to.toFixed(1) }) as CSSProperties;
+
 function Plate({ step }: { step: number }) {
-  const { until, filled } = STEPS[step];
-  const done = step === 2;
+  const { from, until, filled } = STEPS[step];
+  const [first, second, third] = [step === 0, step === 1, step === 2];
+  const target = y(takeProfits[takeProfits.length - 1]);
   return (
-    <svg className={s.plate} viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
-      {levels.map((price, i) => (
-        <g key={price}>
-          <path
-            className={i < filled ? s.filled : s.waiting}
-            d={`M${x(PLACED)} ${y(price)}H${i < filled ? x(fills[i].at) : W}`}
-          />
-          <text x={x(PLACED) - 9} y={y(price) + 4} textAnchor="end">
-            {i + 1}
-          </text>
-        </g>
-      ))}
-      {filled > 0 && <path className={s.profit} d={takeProfitLine(done ? end.at : W)} />}
-      {done && (
+    <svg
+      className={s.plate}
+      style={{ "--start": from } as CSSProperties}
+      viewBox={`0 0 ${W} ${H}`}
+      aria-hidden="true"
+      data-plate
+      data-draw=""
+    >
+      {levels.map((price, i) => {
+        const line = `M${x(PLACED)} ${y(price)}H`;
+        const placed = first ? at(PLACED + i * 8, PLACED + i * 8 + 45) : undefined;
+        return (
+          <g key={price}>
+            {i < filled ? (
+              <>
+                <path
+                  className={`${s.filled} ${second ? s.comes : ""}`}
+                  style={at(fills[i].at)}
+                  d={line + x(fills[i].at)}
+                />
+                {second && <path className={`${s.waiting} ${s.goes}`} style={at(fills[i].at)} d={line + W} />}
+              </>
+            ) : (
+              <path className={`${s.waiting} ${first ? s.drawn : ""}`} style={placed} d={line + W} />
+            )}
+            <text
+              className={first ? s.comes : undefined}
+              style={placed}
+              x={x(PLACED) - 9}
+              y={y(price) + 4}
+              textAnchor="end"
+            >
+              {i + 1}
+            </text>
+          </g>
+        );
+      })}
+      {second && (
         <>
-          <path
-            className={s.fall}
-            d={polyline(fallen.from, fallen.prices.slice(0, Math.ceil(stop.at) - fallen.from))}
-          />
-          <circle className={s.stop} cx={x(stop.at)} cy={y(stop.price)} r="5" />
-          <text x={x(stop.at) - 13} y={y(stop.price) + 5} textAnchor="end">
-            Stop-loss
-          </text>
+          <path className={`${s.profit} ${s.drawn}`} style={at(fills[0].at, until)} d={takeProfitLine(until)} />
+          <path className={`${s.profit} ${s.drawn}`} style={at(until, until + 30)} d={`M${x(until)} ${target}H${W}`} />
         </>
       )}
-      <path className={s.price} d={polyline(0, prices.slice(0, until + 1))} />
-      {filled === 0 && <circle className={s.now} cx={x(PLACED)} cy={y(closed.start)} r="5" />}
+      {third && (
+        <>
+          <path className={s.profit} d={takeProfitLine(end.at)} />
+          <path
+            className={`${s.fall} ${s.drawn}`}
+            style={at(from, from + stop.at - fallen.from)}
+            d={polyline(fallen.from, fallen.prices.slice(0, Math.ceil(stop.at) - fallen.from))}
+          />
+          <g className={s.comes} style={at(from + stop.at - fallen.from)}>
+            <circle className={s.stop} cx={x(stop.at)} cy={y(stop.price)} r="5" />
+            <text x={x(stop.at) - 13} y={y(stop.price) + 5} textAnchor="end">
+              Stop-loss
+            </text>
+          </g>
+        </>
+      )}
+      {from > 0 && <path className={s.price} d={polyline(0, prices.slice(0, from + 1))} />}
+      <path
+        className={`${s.price} ${s.drawn}`}
+        style={at(from, until)}
+        d={polyline(from, prices.slice(from, until + 1))}
+      />
+      {first && <circle className={`${s.now} ${s.pops}`} style={at(until)} cx={x(PLACED)} cy={y(closed.start)} r="5" />}
       {fills.slice(0, filled).map((fill) => (
-        <circle key={fill.level} className={s.fill} cx={x(fill.at)} cy={y(fill.price)} r="5" />
+        <circle
+          key={fill.level}
+          className={`${s.fill} ${second ? s.pops : ""}`}
+          style={at(fill.at)}
+          cx={x(fill.at)}
+          cy={y(fill.price)}
+          r="5"
+        />
       ))}
-      {step === 1 && (
-        <text className={s.strong} x={x(until) + 8} y={y(takeProfits[takeProfits.length - 1]) - 10}>
+      {second && (
+        <text className={`${s.strong} ${s.comes}`} style={at(until + 25)} x={x(until) + 8} y={target - 10}>
           Take-profit
         </text>
       )}
-      {done && (
-        <g transform={`translate(${x(end.at) - 15} ${y(end.price) - 15}) scale(${30 / SIZE})`}>
-          <circle className={s.hole} cx={HOLE.x} cy={HOLE.y} r={HOLE.r + 20} />
-          <path className={s.flower} d={MARK} />
+      {third && (
+        <g className={s.blooms} style={at(end.at)}>
+          <g transform={`translate(${x(end.at) - 15} ${y(end.price) - 15}) scale(${30 / SIZE})`}>
+            <circle className={s.hole} cx={HOLE.x} cy={HOLE.y} r={HOLE.r + 20} />
+            <path className={s.flower} d={MARK} />
+          </g>
         </g>
       )}
     </svg>
@@ -103,16 +162,16 @@ export function Cycle() {
     <section className="wrap section" id="how">
       <div className="head">
         <h2>How one cycle of a grid works</h2>
-        <p>The grid repeats these three steps by itself until you stop it.</p>
+        <p data-rise="1">The grid repeats these three steps by itself until you stop it.</p>
       </div>
-      <ol className={s.steps}>
+      <ol className={s.steps} data-pile>
         {TEXTS.map(({ name, text }, i) => (
           <li key={name}>
             <Plate step={i} />
-            <h3>
+            <h3 data-rise={i}>
               {i + 1}. {name}
             </h3>
-            <p>{text}</p>
+            <p data-rise={i + 1}>{text}</p>
           </li>
         ))}
       </ol>

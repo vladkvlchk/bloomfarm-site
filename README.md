@@ -50,6 +50,39 @@ The numbers come from one simulated day (`src/app-window/demo.ts`): a random pri
 in `src/grid`. The chart of the day, the backtest table and the paper card use the same day, so they always agree. This
 grid has no fees and one size for all levels. It explains the idea. It is not the Bloomfarm engine.
 
+## The motion
+
+A part of the page moves when it has one of these attributes. There is one function for each in `src/motion/scenes.ts`,
+and the times are in `src/motion/tokens.ts`. The motion uses GSAP and Lenis.
+
+| Attribute                 | What moves                                                               | When            |
+| ------------------------- | ------------------------------------------------------------------------ | --------------- |
+| every `h2`                | The headline comes up line by line from under an edge                    | once            |
+| `data-rise="2"`           | A paragraph or a row comes up. The number is its place in the queue      | once            |
+| `data-stand`              | A card lies on the ground and stands up                                  | with the scroll |
+| `data-book`               | Two cards open like a book                                               | with the scroll |
+| `data-pile`, `data-plate` | The three steps of a cycle lie in one pile and are dealt to their places | once            |
+| `data-page`               | A card turns to the reader like a page                                   | once            |
+| `data-open`               | A block as wide as the screen opens to its sides                         | with the scroll |
+| `data-drift="8"`          | A picture goes slower than the page. Below zero it goes faster           | with the scroll |
+| `data-draw`               | A chart is drawn. The styles of its section say how                      | once            |
+| `data-hill`               | The price goes over the hill in one stroke                               | once            |
+| `data-grow`               | The name grows out of the field                                          | with the scroll |
+
+Two rules keep the motion out of the reader's way:
+
+- Big parts go with the scroll, so they are never late.
+- Lines, numbers and text play once and end in about a second.
+
+The page arrives complete. The library loads after the first screen, and it moves only what is still below the screen.
+So the page is complete without JavaScript, in print and for readers who asked for less motion. They do not load the
+library at all.
+
+The numbers of the day stand on wheels, like in a mileage counter (`src/ui/Counter.tsx`).
+
+The last price in the app window stays alive (`src/app-window/live.tsx`). It stays inside the newest candle and between
+two levels. No order fills, so every other number in the window stays true (`src/app-window/moves.test.ts`).
+
 ## The pictures
 
 `art/farm.py` is a Blender scene, and `art/render.sh` renders it into `src/pictures`. Phones get the smaller copies of

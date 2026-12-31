@@ -63,9 +63,51 @@
   border-radius: 999px;
 }
 
-.seg [data-on] {
+/* the white pill goes from the first mode to its own one: 0 is the first, 2 the last */
+@property --pill {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.seg {
+  --pill: var(--on);
+
+  position: relative;
+  transition: --pill 0.5s var(--ease-out) 0.55s;
+}
+
+[data-draw="wait"] .seg {
+  --pill: 0;
+
+  transition: none;
+}
+
+.seg::before {
+  content: "";
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: calc((100% - 6px) / 3);
+  border-radius: 999px;
   background: #fff;
-  color: var(--ink);
+  translate: calc(var(--pill) * 100%) 0;
+}
+
+/* a name is dark exactly where the pill is under it, also while the pill moves */
+.seg span {
+  --from: calc((var(--pill) - var(--place)) * 100%);
+  --to: calc(var(--from) + 100%);
+
+  position: relative;
+  background: linear-gradient(
+    90deg,
+    var(--muted) var(--from),
+    var(--ink) var(--from) var(--to),
+    var(--muted) var(--to)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .sides [data-on] {
@@ -128,6 +170,12 @@
   color: var(--ink);
   font-weight: 600;
   text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seg {
+    transition: none;
+  }
 }
 
 @media (max-width: 1100px) {

@@ -1,3 +1,4 @@
+import { Motion } from "../motion/Motion";
 import { Cycle } from "../sections/Cycle";
 import { End } from "../sections/End";
 import { FirstGrid } from "../sections/FirstGrid";
@@ -26,6 +27,7 @@ export default function Page() {
         <End />
       </main>
       <Footer />
+      <Motion />
     </>
   );
 }

@@ -11,10 +11,16 @@ const PICTURES = {
   hill: { full: hill, small: null },
 };
 
-type Props = { name: keyof typeof PICTURES; className?: string; lazy?: boolean };
+type Props = {
+  name: keyof typeof PICTURES;
+  className?: string;
+  lazy?: boolean;
+  /** How much slower than the page it goes, in percent of its height. Below zero it goes faster (src/motion). */
+  drift?: number;
+};
 
 /** One of the pictures that art/render.sh makes. They are decoration: whatever they show is also written next to them. */
-export function Picture({ name, className, lazy }: Props) {
+export function Picture({ name, className, lazy, drift }: Props) {
   const { full, small } = PICTURES[name];
   return (
     <picture>
@@ -27,6 +33,7 @@ export function Picture({ name, className, lazy }: Props) {
         alt=""
         loading={lazy ? "lazy" : "eager"}
         decoding="async"
+        data-drift={drift}
       />
     </picture>
   );
