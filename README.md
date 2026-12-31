@@ -13,13 +13,16 @@ pnpm build && pnpm start
 
 The build warns that Turbopack does not support AVIF. That is fine: it copies the pictures as they are.
 
-## Before you publish
+## Publish
 
-1. Make the links work for visitors. The download button, the GitHub links and the agent prompt all use `repoUrl` in
-   `src/site.ts`. That repository must be public and must have a release with the zipped `Bloomfarm.app`. If the code
-   stays private, put the builds in a public repository and change `repoUrl`.
-2. Set `SITE_URL` to the address of the page. Link previews need it. On Vercel, the page uses the production domain if
-   you do not set it.
+The page is at https://bloomfarm-site.vercel.app. Vercel builds it again after every push to `main`.
+
+The download button, the GitHub links and the agent prompt all use `repoUrl` in `src/site.ts`. They work for visitors
+only when that repository is public and has a release with the zipped `Bloomfarm.app`. If the code stays private, put
+the builds in a public repository and change `repoUrl`.
+
+Link previews use the production domain of the Vercel project. On another host, set `SITE_URL` to the address of the
+page.
 
 ## What is where
 
