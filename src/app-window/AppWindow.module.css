@@ -391,6 +391,38 @@
   fill: var(--long);
 }
 
+/* the live price: its line, its tag and the newest candle go together */
+.glide {
+  transition: transform 0.4s var(--ease-out);
+}
+
+/* when the page opens, the grid stands ready and the day's candles run in through it */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .day {
+    animation: day 1.3s var(--ease) 0.35s backwards;
+  }
+
+  .now {
+    animation: now 0.3s var(--ease-out) 1.55s backwards;
+  }
+}
+
+@keyframes day {
+  from {
+    clip-path: inset(-9px 100% -9px -9px);
+  }
+
+  to {
+    clip-path: inset(-9px);
+  }
+}
+
+@keyframes now {
+  from {
+    opacity: 0;
+  }
+}
+
 /* the ladder */
 .head {
   display: flex;

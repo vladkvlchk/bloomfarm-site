@@ -3,6 +3,7 @@ import { Mark } from "../brand/Mark";
 import { Chart } from "./Chart";
 import { btc, eth, LEVERAGE, type Played } from "./demo";
 import { money, price, signed } from "./format";
+import { Change, LastPrice, Live, OpenPnl } from "./live";
 import s from "./AppWindow.module.css";
 
 const { settings } = eth;
@@ -37,10 +38,12 @@ const ladder: Row[] = [
   { price: eth.stopLoss!, size: "All", status: "Stop-loss", kind: "stop" as const },
 ].sort((a, b) => b.price - a.price);
 
-const net = (eth.last / eth.prices[0] - 1) * 100;
-
 const TICKER = [
-  { name: "24h change", value: `${signed(net)}%`, tone: net < 0 ? "down" : "up" },
+  {
+    name: "24h change",
+    value: <Change value={eth.last} from={eth.prices[0]} />,
+    tone: eth.last < eth.prices[0] ? "down" : "up",
+  },
   { name: "24h high", value: price(Math.max(...eth.prices), eth.digits) },
   { name: "24h low", value: price(Math.min(...eth.prices), eth.digits) },
   { name: "Funding", value: "0.0012%" },
@@ -56,8 +59,10 @@ function Setting({ name, unit, children }: { name: string; unit?: string; childr
   );
 }
 
-function Grid({ grid }: { grid: Played }) {
+/** `live` is for the grid on the chart: its open PnL follows the price. */
+function Grid({ grid, live }: { grid: Played; live?: boolean }) {
   const { side, levels } = grid.settings;
+  const coins = grid.open.fills.reduce((sum, fill) => sum + grid.slice / fill.price, 0);
   return (
     <tr>
       <td>
@@ -71,7 +76,9 @@ function Grid({ grid }: { grid: Played }) {
       </td>
       <td>{grid.average ? price(grid.average, grid.digits) : "None"}</td>
       <td>{grid.takeProfit ? price(grid.takeProfit, grid.digits) : "None"}</td>
-      <td className={grid.unrealized < 0 ? s.loss : s.gain}>{signed(grid.unrealized)}</td>
+      <td className={grid.unrealized < 0 ? s.loss : s.gain}>
+        {live ? <OpenPnl value={grid.unrealized} coins={coins} /> : signed(grid.unrealized)}
+      </td>
       <td>{grid.closed}</td>
       <td>{money(grid.volume)}</td>
       <td>
@@ -87,7 +94,7 @@ function Grid({ grid }: { grid: Played }) {
  */
 export function AppWindow() {
   return (
-    <div
+    <Live
       className={s.scale}
       role="img"
       aria-label="The Bloomfarm window: a paper long grid on ETH with its chart, its ladder of levels, its settings and a list of running grids."
@@ -107,7 +114,9 @@ export function AppWindow() {
           <div className={s.market}>
             ETH <small>/ USD</small> <span className={s.badge}>Perp</span>
           </div>
-          <b className={s.last}>{price(eth.last, eth.digits)}</b>
+          <b className={s.last}>
+            <LastPrice value={eth.last} digits={eth.digits} />
+          </b>
           <dl className={s.ticker}>
             {TICKER.map((item) => (
               <div key={item.name}>
@@ -163,7 +172,11 @@ export function AppWindow() {
               <div key={row.price} className={s.row} data-kind={row.kind}>
                 <span>
                   {row.n && <small>{row.n}</small>}
-                  {price(row.price, eth.digits)}
+                  {row.kind === "mark" ? (
+                    <LastPrice value={row.price} digits={eth.digits} />
+                  ) : (
+                    price(row.price, eth.digits)
+                  )}
                 </span>
                 <span>{row.size}</span>
                 <span>{row.status}</span>
@@ -257,13 +270,13 @@ export function AppWindow() {
                 </tr>
               </thead>
               <tbody>
-                <Grid grid={eth} />
+                <Grid grid={eth} live />
                 <Grid grid={btc} />
               </tbody>
             </table>
           </div>
         </div>
       </div>
-    </div>
+    </Live>
   );
 }

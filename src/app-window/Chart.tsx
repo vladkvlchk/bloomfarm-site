@@ -1,5 +1,6 @@
 import { CANDLES, candles, eth, TICKS } from "./demo";
 import { price } from "./format";
+import { AtLastPrice, LastPrice, NewestBody } from "./live";
 import s from "./AppWindow.module.css";
 
 /** The chart is drawn at the size it has in the window at 1440 by 880. */
@@ -17,22 +18,29 @@ const low = Math.min(...candles.map((c) => c.low), ...lines);
 /** The newest candle keeps some distance from the price axis, as on an exchange. */
 const STEP = (PLOT.w - 46) / CANDLES;
 const x = (candle: number) => +((candle + 0.5) * STEP).toFixed(1);
-const y = (value: number) => +(PAD + ((high - value) / (high - low)) * (PLOT.h - PAD * 1.9)).toFixed(1);
+/** The height of one dollar. */
+const DOLLAR = (PLOT.h - PAD * 1.9) / (high - low);
+const y = (value: number) => +(PAD + (high - value) * DOLLAR).toFixed(1);
 
+const WIDE = STEP * 0.68;
+
+/** All candles but the newest: that one is alive. */
 const bodies = (up: boolean) =>
   candles
+    .slice(0, -1)
     .map((c, i) => ({ ...c, i }))
     .filter((c) => c.close >= c.open === up)
     .map((c) => {
       const top = y(Math.max(c.open, c.close));
       const tall = Math.max(1, y(Math.min(c.open, c.close)) - top);
-      const wide = STEP * 0.68;
       return (
         `M${x(c.i)} ${y(c.high)}V${y(c.low)}` +
-        `M${(x(c.i) - wide / 2).toFixed(1)} ${top}h${wide.toFixed(1)}v${tall.toFixed(1)}h${(-wide).toFixed(1)}z`
+        `M${(x(c.i) - WIDE / 2).toFixed(1)} ${top}h${WIDE.toFixed(1)}v${tall.toFixed(1)}h${(-WIDE).toFixed(1)}z`
       );
     })
     .join("");
+
+const newest = candles[CANDLES - 1];
 
 /** Round prices for the axis; a name that would touch a line's own tag is left out. */
 const RUNG = 10;
@@ -47,6 +55,9 @@ const marks = eth.cycles.flatMap((cycle) => [
   ...cycle.fills.map((fill) => ({ at: fill.at, price: fill.price, kind: "entry" })),
   ...(cycle.end ? [{ at: cycle.end.at, price: cycle.end.price, kind: "exit" }] : []),
 ]);
+
+/** Nothing to see: it gives the candles and the trades one width, so they run in together. */
+const whole = <rect width={PLOT.w} height={PLOT.h} fill="none" stroke="none" />;
 
 function Line({ value, name, kind }: { value: number; name: string; kind: string }) {
   return (
@@ -84,29 +95,50 @@ export function Chart() {
           {hour.name}
         </text>
       ))}
-      <path className={s.up} d={bodies(true)} />
-      <path className={s.down} d={bodies(false)} />
+      <g className={s.day}>
+        {whole}
+        <path className={s.up} d={bodies(true)} />
+        <path className={s.down} d={bodies(false)} />
+        <g className={s.down}>
+          <path d={`M${x(CANDLES - 1)} ${y(newest.high)}V${y(newest.low)}`} />
+          {/* half a pixel more on every side: the other candles have an outline */}
+          <NewestBody
+            className={s.glide}
+            x={(x(CANDLES - 1) - WIDE / 2 - 0.5).toFixed(1)}
+            y={y(newest.open) - 0.5}
+            width={(WIDE + 1).toFixed(1)}
+            tall={(newest.open - newest.close) * DOLLAR + 1}
+            dollar={DOLLAR}
+            stroke="none"
+          />
+        </g>
+      </g>
       <Line value={eth.stopLoss!} name="Stop-loss" kind="stop" />
       {eth.levels.map((value, i) => (
         <Line key={value} value={value} name={String(i + 1)} kind={i < filled ? "filled" : "resting"} />
       ))}
       <Line value={eth.takeProfit!} name="Take-profit" kind="profit" />
-      {marks.map((mark) => (
-        <circle
-          key={mark.at}
-          className={s.mark}
-          data-kind={mark.kind}
-          cx={((mark.at / TICKS) * STEP).toFixed(1)}
-          cy={y(mark.price)}
-          r={mark.kind === "exit" ? 4 : 3}
-        />
-      ))}
-      <g data-kind="last">
-        <path className={s.rule} d={`M0 ${y(eth.last)}H${PLOT.w}`} />
-        <rect className={s.tag} x={PLOT.w} y={y(eth.last) - 10} width={AXIS} height="20" />
-        <text className={s.tagText} x={PLOT.w + 7} y={y(eth.last) + 4}>
-          {price(eth.last, eth.digits)}
-        </text>
+      <g className={s.day}>
+        {whole}
+        {marks.map((mark) => (
+          <circle
+            key={mark.at}
+            className={s.mark}
+            data-kind={mark.kind}
+            cx={((mark.at / TICKS) * STEP).toFixed(1)}
+            cy={y(mark.price)}
+            r={mark.kind === "exit" ? 4 : 3}
+          />
+        ))}
+      </g>
+      <g className={s.now}>
+        <AtLastPrice className={s.glide} data-kind="last" dollar={DOLLAR}>
+          <path className={s.rule} d={`M0 ${y(eth.last)}H${PLOT.w}`} />
+          <rect className={s.tag} x={PLOT.w} y={y(eth.last) - 10} width={AXIS} height="20" />
+          <text className={s.tagText} x={PLOT.w + 7} y={y(eth.last) + 4}>
+            <LastPrice value={eth.last} digits={eth.digits} />
+          </text>
+        </AtLastPrice>
       </g>
     </svg>
   );
