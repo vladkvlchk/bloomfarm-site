@@ -1,0 +1,44 @@
+.block {
+  --focus: var(--grid);
+
+  margin-top: var(--between);
+  padding: clamp(80px, 9vw, 136px) 0;
+  background: var(--ink);
+  color: #a3a8b3;
+}
+
+.inside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 48px 80px;
+  align-items: start;
+}
+
+.inside h2 {
+  max-width: 10em;
+  color: #fff;
+}
+
+.facts {
+  display: grid;
+  gap: 28px;
+  margin: clamp(36px, 4vw, 56px) 0 0;
+}
+
+.facts dt {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.facts dd {
+  max-width: 30em;
+  margin: 4px 0 0;
+}
+
+@media (max-width: 1000px) {
+  .inside {
+    grid-template-columns: 1fr;
+  }
+}

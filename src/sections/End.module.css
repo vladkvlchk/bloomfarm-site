@@ -1,0 +1,86 @@
+.end {
+  --w: max(100vw, 860px);
+  --focus: #fff;
+
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin-top: var(--between);
+  padding: clamp(80px, 9vw, 136px) var(--side) calc(var(--w) * 0.42);
+  background: linear-gradient(#2450e2, #315ff4 24%, #6f91fd 42%, #d3deff 60%);
+  text-align: center;
+}
+
+.end h2 {
+  color: #fff;
+}
+
+.end p {
+  margin-top: 16px;
+  color: #fff;
+  font-size: 20px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.far,
+.near {
+  position: absolute;
+  left: 50%;
+  z-index: -3;
+  width: var(--w);
+  max-width: none;
+  height: auto;
+  translate: -50% 0;
+  scale: -1 1; /* the hero's landscape, seen from the other side */
+  pointer-events: none;
+}
+
+.far {
+  bottom: calc(var(--w) * -0.1);
+}
+
+/* wider than the field, so its two sides leave room for the name */
+.near {
+  bottom: calc(var(--w) * -0.338);
+  z-index: -1;
+  width: calc(var(--w) * 1.3);
+}
+
+/* the name stands in the field, behind the first flowers */
+.end .name {
+  position: absolute;
+  bottom: calc(var(--w) * 0.025);
+  left: 50%;
+  z-index: -2;
+  margin: 0;
+  color: #fff;
+  font-size: calc(var(--w) * 0.196);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  translate: -51.5% 0;
+  user-select: none;
+}
+
+/* on a phone the field is wider than the screen, but the name fits it */
+@media (max-width: 860px) {
+  .end {
+    padding-bottom: 330px;
+  }
+
+  .end .name {
+    bottom: 48px;
+    font-size: 21.5vw;
+  }
+
+  .near {
+    bottom: calc(var(--w) * -0.295);
+  }
+}

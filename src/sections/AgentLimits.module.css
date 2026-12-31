@@ -1,0 +1,74 @@
+.panel {
+  padding: 32px;
+  border-radius: var(--r);
+  background: #17171a;
+  color: var(--muted);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.head h3 {
+  color: #fff;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.panel table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.panel tbody tr {
+  border-top: 1px solid #2a2a2e;
+}
+
+.panel tbody th {
+  padding: 14px 16px 14px 0;
+  color: #fff;
+  font-weight: 400;
+  text-align: left;
+}
+
+.panel td {
+  width: 42%;
+  padding: 14px 0;
+}
+
+.panel td b {
+  display: block;
+  color: var(--long);
+  font-weight: 600;
+}
+
+.panel td[data-runs="false"] b {
+  color: #ff6b7d;
+}
+
+.panel td span {
+  font-size: 15px;
+}
+
+.note {
+  margin-top: 20px;
+  font-size: 15px;
+}
+
+@media (max-width: 700px) {
+  .panel {
+    padding: 26px 22px;
+  }
+}

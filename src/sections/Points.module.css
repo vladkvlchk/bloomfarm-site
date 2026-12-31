@@ -1,0 +1,119 @@
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  margin: 0;
+  padding: 40px;
+  border-radius: var(--r);
+  background: var(--tint);
+}
+
+.day figcaption {
+  font-size: 15px;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.accounts {
+  position: relative;
+  flex: 1;
+  display: grid;
+  align-items: center;
+  min-height: 420px;
+  padding: 32px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--r);
+  background: linear-gradient(#5c82fb, #cfdaff 62%);
+}
+
+.accounts img {
+  position: absolute;
+  bottom: -90px;
+  left: -60%;
+  z-index: -1;
+  width: 260%;
+  max-width: none;
+  height: auto;
+}
+
+.list {
+  display: grid;
+  gap: 8px;
+}
+
+/* the app's own account card */
+.account {
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.account b {
+  margin-right: 6px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.account dl {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 12px;
+  margin: 14px 0 0;
+}
+
+.account dt {
+  font-size: 13px;
+}
+
+.account dd {
+  margin: 0;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.account div:nth-child(2) > dd {
+  color: var(--long);
+}
+
+.account div:nth-child(2) > dd[data-loss] {
+  color: var(--short);
+}
+
+.note {
+  max-width: 44em;
+  margin-top: 28px;
+}
+
+@media (max-width: 1000px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .day {
+    padding: 28px 24px;
+  }
+
+  .accounts {
+    min-height: 360px;
+    padding: 24px 20px;
+  }
+}

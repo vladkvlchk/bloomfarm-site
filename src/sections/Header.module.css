@@ -1,0 +1,59 @@
+.header {
+  --focus: #fff;
+
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: var(--header);
+  color: #fff;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.header nav {
+  display: flex;
+  gap: 32px;
+}
+
+.header a {
+  text-decoration: none;
+}
+
+.header nav a,
+.github {
+  padding: 10px 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.github {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (hover: hover) {
+  .header nav a:hover,
+  .github:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .header nav {
+    display: none;
+  }
+}

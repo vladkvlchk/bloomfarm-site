@@ -1,0 +1,227 @@
+:root {
+  /* the app's own colors, with the names they have in its assets/ui/app.css */
+  --night: #000000;
+  --panel: #0e0e10;
+  --raised: #19191c;
+  --line: #1e1e21;
+  --muted: #8b9099;
+  --long: #3ddc84;
+  --short: #f0445a;
+  --grid: #7b98ff;
+  --blue: #315ff4;
+  --ink: #0b0b0c;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* the page around it: the same blue, by day */
+  --paper: #ffffff;
+  --tint: #eef2ff;
+  --soft: #555b6d;
+  --focus: #315ff4;
+  --r: 28px;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --page: 1344px;
+  --header: 84px;
+  --side: clamp(20px, 3.4vw, 48px);
+  --between: clamp(96px, 11vw, 168px);
+
+  color-scheme: light;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--soft);
+  font-family: var(--font), system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(42px, 5.5vw, 88px);
+  line-height: 0.99;
+  letter-spacing: -0.045em;
+}
+
+h2 {
+  font-size: clamp(34px, 4vw, 60px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+h3 {
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+p {
+  margin: 0;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  white-space: nowrap;
+}
+
+picture {
+  display: contents;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--blue);
+  color: #fff;
+}
+
+/* the page's frame: one content width, one distance between sections, and a head with its text on the right */
+.wrap {
+  width: min(100% - 2 * var(--side), var(--page));
+  margin-inline: auto;
+}
+
+.section {
+  padding-top: var(--between);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 20px 64px;
+  align-items: end;
+  margin-bottom: clamp(36px, 4.2vw, 60px);
+}
+
+.head p {
+  max-width: 31em;
+  text-wrap: balance;
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* the app's pill: ink on the page, white over pictures and dark blocks */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s var(--ease),
+    scale 0.15s var(--ease-out);
+}
+
+.button.light {
+  background: #fff;
+  color: var(--ink);
+}
+
+/* two rings, because a button can stand on a picture: one of them always shows */
+.button:focus-visible {
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+.button:active {
+  scale: 0.97;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    background: #2a2a2f;
+  }
+
+  .button.light:hover {
+    background: var(--tint);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  .button:active {
+    scale: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .head {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --header: 72px;
+  }
+}
+
+/* the longest label still fits the smallest phones */
+@media (max-width: 350px) {
+  .button {
+    padding: 0 14px;
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,99 @@
+.hero {
+  /* the pictures keep this width on small screens and are cut at the sides */
+  --w: max(100vw, 860px);
+  /* the window stops growing on wide screens, so the horizon stops too: the text always stands on blue sky */
+  --horizon: min(calc(var(--w) * 0.45), calc(var(--w) * 0.1 + 620px));
+
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: var(--header) 0 calc(var(--w) * 0.1);
+  background: linear-gradient(
+    to top,
+    #f7f4f4 var(--horizon),
+    #d3deff calc(var(--horizon) + 4%),
+    #9db4ff calc(var(--horizon) + 11%),
+    #5c82fb calc(var(--horizon) + 21%),
+    #315ff4 calc(var(--horizon) + 32%),
+    #2450e2
+  );
+  color: #fff;
+}
+
+.pitch {
+  --focus: #fff;
+
+  display: grid;
+  justify-items: center;
+  padding: clamp(36px, 5svh, 72px) var(--side) clamp(40px, 5.5svh, 72px);
+  text-align: center;
+}
+
+.pitch h1 {
+  max-width: 14em;
+  color: #fff;
+}
+
+.pitch p {
+  max-width: 35em;
+  margin-top: 24px;
+  font-size: clamp(18px, 1.45vw, 21px);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.far,
+.near {
+  position: absolute;
+  left: 50%;
+  z-index: -1;
+  width: var(--w);
+  max-width: none;
+  height: auto;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.far {
+  bottom: calc(var(--horizon) - var(--w) * 0.335);
+}
+
+.near {
+  bottom: calc(var(--w) * -0.135);
+  z-index: 1;
+}
+
+.window {
+  width: min(76vw, 1360px);
+  margin: 0 auto;
+}
+
+@media (max-width: 1000px) {
+  .window {
+    width: 92vw;
+  }
+}
+
+/* a phone shows the left part of the window, at a size that can be read */
+@media (max-width: 700px) {
+  .pitch {
+    padding-block: 28px 40px;
+  }
+
+  .pitch p {
+    margin-top: 18px;
+  }
+
+  .window {
+    width: 740px;
+    margin-left: var(--side);
+  }
+}

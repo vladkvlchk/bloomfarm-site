@@ -1,0 +1,40 @@
+.footer {
+  --focus: var(--grid);
+
+  padding: 40px 0 48px;
+  background: var(--ink);
+  color: #a3a8b3;
+  font-size: 16px;
+}
+
+.footer > div {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 38em);
+  gap: 24px 64px;
+  align-items: start;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  color: #fff;
+}
+
+@media (max-width: 1000px) {
+  .footer > div {
+    grid-template-columns: 1fr;
+  }
+}

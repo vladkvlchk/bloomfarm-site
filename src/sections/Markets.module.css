@@ -1,0 +1,173 @@
+.markets {
+  /* four equal columns of whole pixels, so the four parts of the hill meet without a seam */
+  width: round(down, 100%, 4px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--r);
+  background: linear-gradient(to top, #f1f4ff 30%, #cfdaff 58%, #a9bdff 100%);
+  list-style: none;
+}
+
+.markets li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  aspect-ratio: 11 / 20;
+}
+
+.text {
+  padding: 32px 24px 0 28px;
+}
+
+.text p {
+  color: #2f3547;
+  font-size: 17px;
+  line-height: 1.42;
+}
+
+.text .view {
+  color: var(--ink);
+}
+
+.text h3 {
+  margin: 4px 0 12px;
+  font-size: clamp(24px, 2.2vw, 32px);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.land {
+  position: absolute;
+  inset: auto 0 -13%;
+  aspect-ratio: 1 / 2;
+  pointer-events: none;
+}
+
+.land img {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 400%;
+  max-width: none;
+  height: auto;
+}
+
+.part1 {
+  translate: -25% 0;
+}
+
+.part2 {
+  translate: -50% 0;
+}
+
+.part3 {
+  translate: -75% 0;
+}
+
+.land svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.line {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+
+.open {
+  fill: #fff;
+  stroke: var(--blue);
+  stroke-width: 2.4;
+}
+
+.close {
+  fill: var(--blue);
+  fill-rule: evenodd;
+}
+
+.note {
+  max-width: 44em;
+  margin-top: 28px;
+}
+
+@media (max-width: 1160px) {
+  .markets li {
+    aspect-ratio: auto;
+    min-height: 500px;
+  }
+
+  .text {
+    padding: 26px 12px 0 20px;
+  }
+
+  .text p {
+    font-size: 16px;
+  }
+}
+
+/* two by two: each pair is still one piece of the hill */
+@media (max-width: 1000px) {
+  .markets {
+    width: round(down, 100%, 2px);
+    grid-template-columns: repeat(2, 1fr);
+    background: none;
+  }
+
+  .markets li {
+    --text: 190px;
+
+    min-height: calc(var(--text) + 44vw);
+    background: linear-gradient(to top, #f1f4ff 30%, #cfdaff 58%, #a9bdff 100%);
+  }
+
+  .land {
+    bottom: -12vw;
+  }
+}
+
+/* four cards, each with its own piece of the hill */
+@media (max-width: 700px) {
+  .markets {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    border-radius: 0;
+  }
+
+  .markets li {
+    --text: 170px;
+
+    min-height: calc(var(--text) + 66vw);
+    border-radius: var(--r);
+    background: linear-gradient(to top, #f1f4ff 20%, #cfdaff 55%, #a9bdff 100%);
+  }
+
+  .markets li:nth-child(2),
+  .markets li:nth-child(3) {
+    min-height: calc(var(--text) + 62vw);
+  }
+
+  .land {
+    bottom: -26vw;
+  }
+
+  .markets li:nth-child(2) .land,
+  .markets li:nth-child(3) .land {
+    bottom: -50vw;
+  }
+
+  .text {
+    padding: 26px 24px 0;
+  }
+}
